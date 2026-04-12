@@ -47,7 +47,7 @@ class Program
         public double glosnoscWydechu;
 
         public override void Jedz(){
-            Console.WriteLine("Motor jedzie po toru wyścigowym!");
+            Console.WriteLine("Motor jedzie po toru wyscigowym!");
         }
 
         public override void WyswietlInformacje(){
@@ -82,9 +82,10 @@ class Program
 
         for (int i = 0; i < pojazdy.Count; i++){
             Pojazd p = pojazdy[i];
+            Console.WriteLine("<<<<<<> POJAZD <>>>>>>");
             p.Jedz();
             p.WyswietlInformacje();
-            Console.WriteLine("<<<<<<> POJAZD <>>>>>>\n");
+            Console.WriteLine("\n");
         }
     }
 }
