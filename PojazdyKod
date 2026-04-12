@@ -84,7 +84,7 @@ class Program
             Pojazd p = pojazdy[i];
             p.Jedz();
             p.WyswietlInformacje();
-            Console.WriteLine("--------------------\n");
+            Console.WriteLine("<<<<<<> POJAZD <>>>>>>\n");
         }
     }
 }
