@@ -3,100 +3,84 @@ using System.Collections.Generic;
 
 class Program
 {
-    class Pojazd
-    {
+    class Pojazd{
         public string marka;
         public double predkosc;
 
-        public virtual void Jedz()
-        {
+        public virtual void Jedz(){
             Console.WriteLine("Pojazd jedzie!");
         }
 
-        public virtual void WyswietlInformacje()
-        {
+        public virtual void WyswietlInformacje(){
             Console.WriteLine("Marka: " + marka + " | Predkosc: " + predkosc + " km/h");
         }
     }
 
-    class Samochod : Pojazd
-    {
+    class Samochod : Pojazd{
         public int liczbaDrzwi;
         public string typ;
 
-        public override void Jedz()
-        {
-            Console.WriteLine("Samochod jedzie!");
+        public override void Jedz(){
+            Console.WriteLine("Samochod jedzie po ulicy!");
         }
 
-        public override void WyswietlInformacje()
-        {
+        public override void WyswietlInformacje(){
             Console.WriteLine("Marka: " + marka + " | Predkosc: " + predkosc + " km/h | Liczba drzwi: " + liczbaDrzwi + " | Typ: " + typ);
         }
     }
 
-    class Rower : Pojazd
-    {
-        public int liczbaDrzwi;
+    class Rower : Pojazd{
+        public int iloscPrzerzutek;
         public string typ;
 
-        public override void Jedz()
-        {
-            Console.WriteLine("Rower jedzie!");
+        public override void Jedz(){
+            Console.WriteLine("Rower jedzie po drodze rowerowej!");
         }
 
-        public override void WyswietlInformacje()
-        {
-            Console.WriteLine("Marka: " + marka + " | Predkosc: " + predkosc + " km/h | Liczba drzwi: " + liczbaDrzwi + " | Typ: " + typ);
+        public override void WyswietlInformacje(){
+            Console.WriteLine("Marka: " + marka + " | Predkosc: " + predkosc + " km/h | Ilosc przerzutek: " + iloscPrzerzutek + " | Typ: " + typ);
         }
     }
 
-    class Motor : Pojazd
-    {
-        public int liczbaDrzwi;
+    class Motor : Pojazd{
         public string typ;
         public double glosnoscWydechu;
 
-        public override void Jedz()
-        {
-            Console.WriteLine("Motor jedzie!");
+        public override void Jedz(){
+            Console.WriteLine("Motor jedzie po toru wyścigowym!");
         }
 
-        public override void WyswietlInformacje()
-        {
-            Console.WriteLine("Marka: " + marka + " | Predkosc: " + predkosc + " km/h | Liczba drzwi: " + liczbaDrzwi + " | Typ: " + typ + " | Glosnosc wydechu: " + glosnoscWydechu + " dB");
+        public override void WyswietlInformacje(){
+            Console.WriteLine("Marka: " + marka + " | Predkosc: " + predkosc + " km/h | Glosnosc wydechu: " + glosnoscWydechu + " dB | Model: " + typ);
         }
     }
 
-    static void Main(string[] args)
-    {
+    static void Main(string[] args){
         List<Pojazd> pojazdy = new List<Pojazd>();
 
         Samochod s = new Samochod();
         s.marka = "BMW";
-        s.predkosc = 240.8;
-        s.liczbaDrzwi = 4;
-        s.typ = "SUV";
+        s.predkosc = 224.6;
+        s.liczbaDrzwi = 2;
+        s.typ = "SPORT";
 
         Rower r = new Rower();
-        r.marka = "Giant";
-        r.predkosc = 30.2;
-        r.liczbaDrzwi = 0;
+        r.marka = "MTB KROSS";
+        r.predkosc = 22.9;
+        r.iloscPrzerzutek = 6;
         r.typ = "Gorski";
 
         Motor m = new Motor();
-        m.marka = "Ducati";
-        m.predkosc = 195.4;
-        m.liczbaDrzwi = 0;
-        m.typ = "1199 Panigale S Tricolore";
+        m.marka = "Kawasaki Ninja";
+        m.predkosc = 395.8;
         m.glosnoscWydechu = 78.5;
+        m.typ = "H2R";
 
         pojazdy.Add(s);
         pojazdy.Add(r);
         pojazdy.Add(m);
 
-        for (int i = 0; i < pojazdy.Count; i++)
-        {
+        for (int i = 0; i < pojazdy.Count; i++){
             Pojazd p = pojazdy[i];
             p.Jedz();
             p.WyswietlInformacje();
