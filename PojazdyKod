@@ -1,0 +1,106 @@
+using System;
+using System.Collections.Generic;
+
+class Program
+{
+    class Pojazd
+    {
+        public string marka;
+        public double predkosc;
+
+        public virtual void Jedz()
+        {
+            Console.WriteLine("Pojazd jedzie!");
+        }
+
+        public virtual void WyswietlInformacje()
+        {
+            Console.WriteLine("Marka: " + marka + " | Predkosc: " + predkosc + " km/h");
+        }
+    }
+
+    class Samochod : Pojazd
+    {
+        public int liczbaDrzwi;
+        public string typ;
+
+        public override void Jedz()
+        {
+            Console.WriteLine("Samochod jedzie!");
+        }
+
+        public override void WyswietlInformacje()
+        {
+            Console.WriteLine("Marka: " + marka + " | Predkosc: " + predkosc + " km/h | Liczba drzwi: " + liczbaDrzwi + " | Typ: " + typ);
+        }
+    }
+
+    class Rower : Pojazd
+    {
+        public int liczbaDrzwi;
+        public string typ;
+
+        public override void Jedz()
+        {
+            Console.WriteLine("Rower jedzie!");
+        }
+
+        public override void WyswietlInformacje()
+        {
+            Console.WriteLine("Marka: " + marka + " | Predkosc: " + predkosc + " km/h | Liczba drzwi: " + liczbaDrzwi + " | Typ: " + typ);
+        }
+    }
+
+    class Motor : Pojazd
+    {
+        public int liczbaDrzwi;
+        public string typ;
+        public double glosnoscWydechu;
+
+        public override void Jedz()
+        {
+            Console.WriteLine("Motor jedzie!");
+        }
+
+        public override void WyswietlInformacje()
+        {
+            Console.WriteLine("Marka: " + marka + " | Predkosc: " + predkosc + " km/h | Liczba drzwi: " + liczbaDrzwi + " | Typ: " + typ + " | Glosnosc wydechu: " + glosnoscWydechu + " dB");
+        }
+    }
+
+    static void Main(string[] args)
+    {
+        List<Pojazd> pojazdy = new List<Pojazd>();
+
+        Samochod s = new Samochod();
+        s.marka = "BMW";
+        s.predkosc = 240.8;
+        s.liczbaDrzwi = 4;
+        s.typ = "SUV";
+
+        Rower r = new Rower();
+        r.marka = "Giant";
+        r.predkosc = 30.2;
+        r.liczbaDrzwi = 0;
+        r.typ = "Gorski";
+
+        Motor m = new Motor();
+        m.marka = "Ducati";
+        m.predkosc = 195.4;
+        m.liczbaDrzwi = 0;
+        m.typ = "1199 Panigale S Tricolore";
+        m.glosnoscWydechu = 78.5;
+
+        pojazdy.Add(s);
+        pojazdy.Add(r);
+        pojazdy.Add(m);
+
+        for (int i = 0; i < pojazdy.Count; i++)
+        {
+            Pojazd p = pojazdy[i];
+            p.Jedz();
+            p.WyswietlInformacje();
+            Console.WriteLine("--------------------\n");
+        }
+    }
+}
