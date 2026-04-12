@@ -21,7 +21,7 @@ class Program
         public string typ;
 
         public override void Jedz(){
-            Console.WriteLine("Samochod jedzie po ulicy!");
+            Console.WriteLine("Samochod jedzie po autostradzie!");
         }
 
         public override void WyswietlInformacje(){
@@ -34,7 +34,7 @@ class Program
         public string typ;
 
         public override void Jedz(){
-            Console.WriteLine("Rower jedzie po drodze rowerowej!");
+            Console.WriteLine("Rower jedzie po sciezce rowerowej!");
         }
 
         public override void WyswietlInformacje(){
@@ -42,16 +42,42 @@ class Program
         }
     }
 
-    class Motor : Pojazd{
+    class Lodka : Pojazd{
+        public int liczbaPasazerow;
         public string typ;
-        public double glosnoscWydechu;
 
         public override void Jedz(){
-            Console.WriteLine("Motor jedzie po toru wyscigowym!");
+            Console.WriteLine("Lodka plynie po wodzie!");
         }
 
         public override void WyswietlInformacje(){
-            Console.WriteLine("Marka: " + marka + " | Predkosc: " + predkosc + " km/h | Glosnosc wydechu: " + glosnoscWydechu + " dB | Model: " + typ);
+            Console.WriteLine("Marka: " + marka + " | Predkosc: " + predkosc + " km/h | Liczba pasazerow: " + liczbaPasazerow + " | Typ: " + typ);
+        }
+    }
+
+    class Tir : Pojazd{
+        public double ladownosc;
+        public string typ;
+
+        public override void Jedz(){
+            Console.WriteLine("TIR jedzie po drodze krajowej!");
+        }
+
+        public override void WyswietlInformacje(){
+            Console.WriteLine("Marka: " + marka + " | Predkosc: " + predkosc + " km/h | Ladownosc: " + ladownosc + " ton | Typ: " + typ);
+        }
+    }
+
+    class LodzPodwodna : Pojazd{
+        public int glebokosc;
+        public int zaloga;
+
+        public override void Jedz(){
+            Console.WriteLine("Lodz podwodna porusza sie pod woda!");
+        }
+
+        public override void WyswietlInformacje(){
+            Console.WriteLine("Marka: " + marka + " | Predkosc: " + predkosc + " km/h | Glebokosc: " + glebokosc + " m | Zaloga: " + zaloga);
         }
     }
 
@@ -59,30 +85,44 @@ class Program
         List<Pojazd> pojazdy = new List<Pojazd>();
 
         Samochod s = new Samochod();
-        s.marka = "BMW";
-        s.predkosc = 224.6;
+        s.marka = "Toyota Supra";
+        s.predkosc = 280;
         s.liczbaDrzwi = 2;
-        s.typ = "SPORT";
+        s.typ = "Sport";
 
         Rower r = new Rower();
-        r.marka = "MTB KROSS";
-        r.predkosc = 22.9;
-        r.iloscPrzerzutek = 6;
+        r.marka = "Romet MTB";
+        r.predkosc = 25;
+        r.iloscPrzerzutek = 18;
         r.typ = "Gorski";
 
-        Motor m = new Motor();
-        m.marka = "Kawasaki Ninja";
-        m.predkosc = 395.8;
-        m.glosnoscWydechu = 78.5;
-        m.typ = "H2R";
+        Lodka l = new Lodka();
+        l.marka = "Sunseeker";
+        l.predkosc = 55;
+        l.liczbaPasazerow = 10;
+        l.typ = "Motorowa";
+
+        Tir t = new Tir();
+        t.marka = "Scania R500";
+        t.predkosc = 95;
+        t.ladownosc = 38;
+        t.typ = "Ciezarowy";
+
+        LodzPodwodna lp = new LodzPodwodna();
+        lp.marka = "K-141 Kursk";
+        lp.predkosc = 30;
+        lp.glebokosc = 500;
+        lp.zaloga = 10;
 
         pojazdy.Add(s);
         pojazdy.Add(r);
-        pojazdy.Add(m);
+        pojazdy.Add(l);
+        pojazdy.Add(t);
+        pojazdy.Add(lp);
 
         for (int i = 0; i < pojazdy.Count; i++){
             Pojazd p = pojazdy[i];
-            Console.WriteLine("<<<<<<> POJAZD <>>>>>>");
+            Console.WriteLine("<<<<<< POJAZD >>>>>>");
             p.Jedz();
             p.WyswietlInformacje();
             Console.WriteLine("\n");
