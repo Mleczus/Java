@@ -1,0 +1,183 @@
+activity_main.xml
+
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:gravity="center"
+    android:padding="24dp">
+
+    <!-- Kontener formularza -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:gravity="center">
+
+        <!-- REJESTRACJA -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="REJESTRACJA"
+            android:textSize="30sp"
+            android:textStyle="bold" />
+
+        <!-- Utwórz nowe konto -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:text="Utwórz nowe konto"
+            android:textSize="17sp" />
+
+        <!-- Imię -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="30dp"
+            android:text="Imię"
+            android:textSize="16sp" />
+
+        <EditText
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:hint="Wpisz imię"
+            android:inputType="text"
+            android:id="@+id/imie"/>
+
+        <!-- Nazwisko -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="Nazwisko"
+            android:textSize="16sp" />
+
+        <EditText
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:hint="Wpisz nazwisko"
+            android:inputType="text"
+            android:id="@+id/nazwisko"/>
+
+        <!-- E-mail -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="Email"
+            android:textSize="16sp" />
+
+        <EditText
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:hint="Wpisz email"
+            android:inputType="textEmailAddress"
+            android:id="@+id/email"/>
+
+        <!-- Hasło -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="Hasło"
+            android:textSize="16sp" />
+
+        <EditText
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:hint="Wpisz hasło"
+            android:inputType="textPassword"
+            android:id="@+id/haslo"/>
+
+        <!-- Przycisk -->
+        <Button
+            android:layout_width="160dp"
+            android:layout_height="60dp"
+            android:layout_gravity="center"
+            android:layout_marginTop="30dp"
+            android:background="@drawable/button_rounded"
+            android:text="ZAREJESTRUJ"
+            android:textSize="15sp"
+            android:textStyle="bold"
+            android:id="@+id/rejestruj"/>
+
+    </LinearLayout>
+
+</LinearLayout>
+
+
+button_rounded.xml
+
+<?xml version="1.0" encoding="utf-8"?>
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+
+    <solid android:color="#2196F3" />
+
+    <corners android:radius="10dp" />
+
+</shape>
+
+
+MainActivity.java
+
+package com.example.formularz;
+
+import android.nfc.cardemulation.HostApduService;
+import android.os.Bundle;
+import android.widget.Button;
+import android.widget.EditText;
+import android.widget.TextView;
+import android.widget.Toast;
+
+import androidx.activity.EdgeToEdge;
+import androidx.appcompat.app.AppCompatActivity;
+
+public class MainActivity extends AppCompatActivity {
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        EdgeToEdge.enable(this);
+        setContentView(R.layout.activity_main);
+
+        Button rejestruj = findViewById(R.id.rejestruj);
+
+        EditText imie = findViewById(R.id.imie);
+        EditText nazwisko = findViewById(R.id.nazwisko);
+        EditText email = findViewById(R.id.email);
+        EditText haslo = findViewById(R.id.haslo);
+
+
+        rejestruj.setOnClickListener(v -> {
+
+            String imieText = imie.getText().toString().trim();
+            String nazwiskoText = nazwisko.getText().toString().trim();
+            String emailText = email.getText().toString().trim();
+            String hasloText = haslo.getText().toString().trim();
+
+            if (imieText.isEmpty() ||
+                    nazwiskoText.isEmpty() ||
+                    emailText.isEmpty() ||
+                    hasloText.isEmpty()) {
+                Toast.makeText(this, "Uzupełnij wszystkie pola!", Toast.LENGTH_SHORT).show();
+
+            } else if(!emailText.contains("@") || !emailText.contains(".")){
+                Toast.makeText(this, "Podaj poprawny adres email!", Toast.LENGTH_SHORT).show();
+            }else if(!hasloText.matches("^(?=.*[a-z])(?=.*[A-Z])(?=.*[^a-zA-Z0-9]).{8,}$")){
+                Toast.makeText(this, "Hasło musi mieć minimum 8 znaków, małą i wielką literę oraz znak specjalny!", Toast.LENGTH_SHORT).show();
+            }else{
+                Toast.makeText(this, "REJESTRACJA ZAKOŃCZONA!", Toast.LENGTH_SHORT).show();
+            }
+
+
+
+        });
+    }
+}
