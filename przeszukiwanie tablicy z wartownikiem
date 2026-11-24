@@ -1,0 +1,49 @@
+import java.util.Random;
+import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+
+        final int n = 50;
+        int[] tablica = new int[n + 1];
+
+        Random rand = new Random();
+
+        for(int i = 0; i < 50; i++){
+            tablica[i] = rand.nextInt(100) + 1;
+        }
+
+        Scanner sc = new Scanner(System.in);
+        System.out.println("Podaj liczbę: ");
+        int liczba_szukana = sc.nextInt();
+
+        tablica[n] = liczba_szukana;
+
+        int indeks = -1;
+
+        for(int i = 0; i < 50; i++){
+            if(tablica[i] == liczba_szukana){
+                indeks = i;
+                break;
+            }
+        }
+
+        System.out.println("Tablica: ");
+
+        for(int i = 0; i < tablica.length; i++){
+            System.out.print("[" + tablica[i] + "]");
+        }
+
+        System.out.println("\n");
+
+        System.out.println("Liczba szukana: " + liczba_szukana);
+
+        if(indeks == -1){
+            System.out.println("Nie ma takiel wartości w pierwotnej tablicy!");
+        }else{
+            System.out.println("Znaleziono wartość na pozycji: " + indeks);
+        }
+
+        sc.close();
+    }
+}
